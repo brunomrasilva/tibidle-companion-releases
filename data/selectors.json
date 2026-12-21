@@ -2,10 +2,10 @@
   // Mapeado a partir dos snapshots de 01/10/2026 (assets v167). Prefira data-testid: não muda com o idioma.
   // Itens vazios ({}) ainda dependem de snapshot. Com "version" = "UNMAPPED" o modo automático fica
   // desligado; os botões F1–F4 do painel funcionam para testar. Depois de validar, troque para "v167".
-  "version": "v317",
-  // Seletores da v272 (raidTodayTab, id montado por partes) exigem o verificador da 1.0.34: o app antigo espera o
+  "version": "v327",
+  // Seletores da v327 (Invasão pelos Minigames, inscrição sem buffs) exigem os fluxos da 1.0.49: o app antigo espera o
   // instalador (DataUpdater).
-  "minApp": "1.0.34",
+  "minApp": "1.0.49",
 
   // A ordem importa: a primeira tela detectada vence.
   "screens": {
@@ -65,8 +65,12 @@
     "depotStoreAll":   { "css": "[data-testid='depot-guardar-tudo']" },
     "depotClose":      { "css": "[data-testid='depot-panel'] [data-testid='panel-close']" },
 
-    "raidTab":         { "css": "[data-testid='invasao-icone']" },
-    "raidSignup":      { "text": "INSCREVER", "match": "prefix", "scope": { "css": "[data-testid='invasao-modal']" } },
+    // v327: no computador a Invasão fica em Minigames ▸ Invasão (minigamesOpen antes); o ícone próprio ficou só no celular.
+    "minigamesOpen":   { "css": "[data-testid='minigames-icone']" },
+    "minigamesClose":  { "css": "[data-testid='minigames-fechar']" },
+    "raidTab":         { "css": "[data-testid='hz-mini-invasao'], [data-testid='invasao-icone']" },
+    // v327: "Inscrever sem buffs" (o outro botão, "Inscrever + buff do dia", compra junto o buff; fica com a regra dos buffs).
+    "raidSignup":      { "css": "[data-testid='invasao-inscrever-sem-buff']" },
     "raidPresetTab":   { "css": "[data-testid='invasao-aba-preset']" },
     "raidTodayTab":    { "css": "[data-testid='invasao-aba-hoje']" },
     "raidClose":       { "css": "[data-testid='invasao-close']" },
@@ -117,7 +121,9 @@
   },
 
   "flags": {
-    "raidSignedUp": { "css": "[data-testid='invasao-icone-topo'][data-topo='inscrito']" },
+    // v327: o selo do ícone só existe no celular; no computador, o cartão dos Minigames e o painel "Buff do dia" (inscrito =
+    // modo comprar/pronto) dentro da janela da Invasão.
+    "raidSignedUp": { "css": "[data-testid='invasao-icone-topo'][data-topo='inscrito'], [data-testid='hz-mini-invasao'][data-estado='inscrito'], [data-testid='invasao-inscricao'][data-modo='comprar'], [data-testid='invasao-inscricao'][data-modo='pronto']" },
     // Tela "Em manutenção" (servidor respondeu play_not_allowed) e o "Reconectando ao jogo" de quando a conexão cai.
     "maintenance":  { "css": "[data-testid='not-allowed']" },
     "reconnecting": { "css": "[data-testid='admission-pending-overlay']" },
